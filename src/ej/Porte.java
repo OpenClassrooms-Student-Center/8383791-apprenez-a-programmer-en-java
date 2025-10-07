@@ -13,5 +13,13 @@ public class Porte extends Bloc {
 	public boolean estVerrouillee() {
 		return verrouillee;
 	}
+
+    public void Verouiller() throws PorteVerrouilleException {
+        if (!this.verrouillee) {
+            this.verrouillee = true;
+        }else{
+            throw new PorteVerrouilleException() ;
+        }
+    }
 	
 }

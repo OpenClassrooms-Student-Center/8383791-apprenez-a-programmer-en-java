@@ -8,7 +8,7 @@ public class Kit {
 	private Set<IBloc> blocs = new LinkedHashSet<IBloc>();
 	private Set<String> motsCles = new LinkedHashSet<String>();
 	
-	public Kit() {
+	public Kit(){
 		
 		blocs.add(new Mur(3, 2, 2, true));
 		blocs.add(new Mur(3, 2, 2, true));
