@@ -3,6 +3,7 @@ package ej.kits;
 import java.io.*;
 import java.util.LinkedHashSet;
 import java.util.Set;
+import java.util.function.Consumer;
 
 import ej.blocs.IBloc;
 import ej.exceptions.IllegalBlocException;
@@ -35,9 +36,11 @@ public class KitDemarrage {
 	public void afficherKit() {
 		System.out.println("Nombre de blocs dans le kit : " + blocs.size());
 		System.out.print("Liste des mots clés du kit : ");
-		for (String motCle : motsCles) {
-			System.out.print(motCle + " ");
-		}
+        Consumer<String> fonctionAnnonyme = (motCle) -> System.out.print(motCle + " ");
+        motsCles.forEach(fonctionAnnonyme);
+//		for (String motCle : motsCles) {
+//			System.out.print(motCle + " ");
+//		}
 	}
 
     public void Sauvegarder(){

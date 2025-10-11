@@ -25,6 +25,19 @@ public class Main {
 
 	public static void main(String[] args) {
 
+        try {
+            Porte porte = new Porte(1, 1, 1, true);
+            porte.forceSerrure((cle) -> {
+                return cle.matches("[A-Za-z]{3}");
+            });
+            porte.forceSerrure((cle) -> {
+                return cle.matches("#[A-Za-z]{6}123");
+            });
+        } catch(IllegalBlocException e) {
+            System.out.println("Impossible de créer le bloc.");
+        }
+
+
 		logger.info("Lancement du programme Epicrafter's Journey.");
 		
 		try {
@@ -44,9 +57,7 @@ public class Main {
 				// Il affiche les mots clés associés au Kit pour donner des idées à l'utilisateur.
 				System.out.println("Voici quelques idées de constructions avec le Kit de démarrage : ");
 				Set<String> motsCles = kit.getMotsCles();
-				for(String mot : motsCles) {
-					System.out.println(mot);
-				}			
+				motsCles.forEach(System.out::println);
 			} else if(reponse.equals("2")) {
 				// Il affiche à l'utilisateur le nombre de blocs en fonction du type à contenu par le Kit.
 				System.out.println("Voici le nombre de blocs de chaque type contenu dans le Kit de démarrage : ");
