@@ -1,7 +1,7 @@
 package ej;
 
-public class IllegalBlocException extends RuntimeException {
-    public IllegalBlocException(String message) {
-        super(message);
-    }
+public class IllegalBlocException extends Exception {
+
+	private static final long serialVersionUID = 1L;
+
 }
